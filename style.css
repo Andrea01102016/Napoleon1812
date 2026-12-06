@@ -3724,3 +3724,19 @@ body[data-weather="blizzard"] #weatherLayer {
     }
 
 }
+/* ZMENŠENÍ NAPOLEONOVA PODPISU */
+
+.signature-image {
+    width: 90px;
+    height: auto;
+}
+
+/* Podpis na tabletech naležato */
+
+@media (orientation: landscape) and (max-width: 1400px) {
+
+    .signature-image {
+        width: 60px;
+    }
+
+}
