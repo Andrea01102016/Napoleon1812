@@ -3661,3 +3661,66 @@ body[data-weather="blizzard"] #weatherLayer {
     }
 
 }
+/* ==================================================
+   RUČNĚ PSANÝ CÍSAŘSKÝ DOPIS
+================================================== */
+
+.imperial-letter p,
+.imperial-letter .emperor-title {
+
+    font-family: "Marck Script", cursive;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #38281b;
+
+}
+
+.imperial-letter strong {
+
+    font-weight: 400;
+
+}
+
+/* Starý pergamen */
+
+.imperial-letter {
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff4d8 10%,
+        #efdfb9 65%,
+        #cdb184 100%
+    );
+
+    box-shadow:
+        inset 0 0 35px rgba(110, 75, 35, .22),
+        0 4px 12px rgba(0, 0, 0, .15);
+
+}
+
+/* Kompaktní dopis pro tablety naležato */
+
+@media (orientation: landscape) and (max-width: 1400px) {
+
+    .imperial-letter p {
+
+        font-size: 19px;
+        line-height: 1.25;
+        margin: 6px 0;
+
+    }
+
+    .imperial-letter .emperor-title {
+
+        font-size: 15px;
+
+    }
+
+    .imperial-letter {
+
+        padding: 10px 20px;
+
+    }
+
+}
