@@ -3740,3 +3740,22 @@ body[data-weather="blizzard"] #weatherLayer {
     }
 
 }
+/* CELÝ OBRÁZEK NA TABLETECH NALEŽATO */
+
+@media (orientation: landscape) and (max-width: 1400px) {
+
+    .campaign-scene {
+        width: 100%;
+        height: 240px !important;
+        min-height: 0 !important;
+        max-height: 240px !important;
+
+        background-size: contain !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        background-color: #171b22;
+
+        overflow: hidden;
+    }
+
+}
