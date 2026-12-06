@@ -3763,8 +3763,7 @@ body[data-weather="blizzard"] #weatherLayer {
    OBRÁZEK A MAPA VEDLE SEBE – TABLETY
 ================================================== */
 
-@media (orientation: landscape) and (max-width: 1400px) {
-
+@media (orientation: landscape) {
     .campaign-visuals {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -3933,6 +3932,34 @@ body[data-weather="blizzard"] #weatherLayer {
 
     .historical-map-label {
         font-size: 9px !important;
+    }
+
+}
+/* OPRAVA ŠÍŘKY HERNÍ OBRAZOVKY */
+
+@media (orientation: landscape) {
+
+    #campaignScreen {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .campaign-visuals {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .campaign-visuals > div {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #campaignMap {
+        max-width: 100%;
     }
 
 }
