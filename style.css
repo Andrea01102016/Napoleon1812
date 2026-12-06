@@ -2590,3 +2590,462 @@ body[data-weather="dust"] .fog-layer {
     opacity: 0.2 !important;
 
 }
+/* ==================================================
+   INTENZIVNÍ POČASÍ – NAPOLEON 1812
+================================================== */
+
+#sceneWeather,
+#weatherLayer {
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+}
+
+
+/* VĚTRNÉ PRUHY */
+
+.wind-streak {
+
+    position: absolute;
+
+    left: -500px;
+
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.7),
+        transparent
+    );
+
+    filter: blur(1px);
+
+    animation: strongWind linear infinite;
+
+}
+
+@keyframes strongWind {
+
+    from {
+
+        transform: translateX(0) rotate(8deg);
+
+    }
+
+    to {
+
+        transform: translateX(180vw) rotate(8deg);
+
+    }
+
+}
+
+
+/* SNĚŽENÍ */
+
+.intense-snow {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 5px #ffffff80;
+
+    animation: intenseSnowFall linear infinite;
+
+}
+
+@keyframes intenseSnowFall {
+
+    from {
+
+        transform: translate(0, -20vh);
+
+    }
+
+    to {
+
+        transform: translate(20vw, 110vh);
+
+    }
+
+}
+
+
+/* SNĚHOVÁ BOUŘE */
+
+.storm-snow {
+
+    border-radius: 40%;
+
+    filter: blur(.5px);
+
+    animation-name: stormSnowFall;
+
+}
+
+@keyframes stormSnowFall {
+
+    from {
+
+        transform:
+            translate(-20vw, -20vh)
+            rotate(15deg);
+
+    }
+
+    to {
+
+        transform:
+            translate(140vw, 60vh)
+            rotate(15deg);
+
+    }
+
+}
+
+
+/* PRACH A POPEL */
+
+.intense-dust {
+
+    position: absolute;
+
+    left: -50px;
+
+    border-radius: 50%;
+
+    filter: blur(1px);
+
+    animation: intenseDustWind linear infinite;
+
+}
+
+@keyframes intenseDustWind {
+
+    from {
+
+        transform: translate(0, 0);
+
+    }
+
+    to {
+
+        transform: translate(150vw, -10vh);
+
+    }
+
+}
+
+
+/* HUSTÝ KOUŘ */
+
+.intense-smoke {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(42,40,38,.85),
+        transparent 75%
+    );
+
+    filter: blur(22px);
+
+    animation: intenseSmokeRise linear infinite;
+
+}
+
+@keyframes intenseSmokeRise {
+
+    0% {
+
+        transform: translate(0, 80px) scale(.5);
+
+        opacity: .2;
+
+    }
+
+    50% {
+
+        opacity: .75;
+
+    }
+
+    100% {
+
+        transform:
+            translate(250px, -500px)
+            scale(2);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* POHYBUJÍCÍ SE MLHA */
+
+.intense-fog {
+
+    position: absolute;
+
+    inset: -35%;
+
+    background: radial-gradient(
+        ellipse,
+        var(--fog-color),
+        transparent 75%
+    );
+
+    opacity: var(--fog-opacity);
+
+    filter: blur(20px);
+
+    animation: intenseFogMovement
+        7s ease-in-out infinite alternate;
+
+}
+
+@keyframes intenseFogMovement {
+
+    from {
+
+        transform: translateX(-25%);
+
+    }
+
+    to {
+
+        transform: translateX(25%);
+
+    }
+
+}
+
+
+/* NÁRAZOVÁ VICHŘICE */
+
+.storm-gust {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent 5%,
+        rgba(235,245,255,.65) 45%,
+        transparent 95%
+    );
+
+    animation: stormGust 7s infinite;
+
+}
+
+@keyframes stormGust {
+
+    0%, 25% {
+
+        transform: translateX(-100%);
+
+        opacity: 0;
+
+    }
+
+    45% {
+
+        opacity: .65;
+
+    }
+
+    65% {
+
+        transform: translateX(100%);
+
+        opacity: .15;
+
+    }
+
+    100% {
+
+        transform: translateX(100%);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ATMOSFÉRA SNĚHOVÉ BOUŘE */
+
+body[data-weather="blizzard"] #weatherLayer {
+
+    opacity: .65;
+
+}
+
+body[data-weather="snow"] #weatherLayer {
+
+    opacity: .40;
+
+}
+
+body[data-weather="blizzard"] .campaign-scene::after {
+
+    background: rgba(215,230,245,.12);
+
+}
+
+
+/* OCHRANA VÝKONU NA TABLETECH */
+
+@media (max-width: 650px) {
+
+    .intense-snow:nth-of-type(3n),
+
+    .wind-streak:nth-of-type(3n) {
+
+        display: none;
+
+    }
+
+    .intense-smoke {
+
+        filter: blur(14px);
+
+    }
+
+}
+
+
+/* OMEZENÍ ANIMACÍ PODLE NASTAVENÍ ZAŘÍZENÍ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #sceneWeather,
+
+    #weatherLayer {
+
+        display: none;
+
+    }
+
+}
+/* VÝRAZNÉ ZESÍLENÍ POČASÍ */
+
+#sceneWeather {
+
+    z-index: 4 !important;
+    opacity: 1 !important;
+
+}
+
+/* SILNÝ VÍTR */
+
+.wind-streak {
+
+    height: 4px !important;
+
+    opacity: .8 !important;
+
+    filter: blur(.5px) !important;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.95),
+        transparent
+    ) !important;
+
+}
+
+/* VÝRAZNÉ SNĚHOVÉ VLOČKY */
+
+.intense-snow {
+
+    min-width: 4px;
+
+    min-height: 4px;
+
+    opacity: .95 !important;
+
+    box-shadow: 0 0 8px white;
+
+}
+
+/* SNĚHOVÁ VICHŘICE */
+
+.storm-snow {
+
+    min-width: 14px;
+
+    min-height: 4px;
+
+    filter: blur(.3px) !important;
+
+}
+
+/* HUSTÝ KOUŘ */
+
+.intense-smoke {
+
+    width: 400px !important;
+
+    height: 400px !important;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(20,20,20,.95),
+        transparent 75%
+    ) !important;
+
+    filter: blur(15px) !important;
+
+}
+
+/* VÝRAZNÝ PRACH A POPEL */
+
+.intense-dust {
+
+    min-width: 5px;
+
+    min-height: 5px;
+
+    opacity: .85 !important;
+
+    filter: none !important;
+
+}
+
+/* SILNÉ NÁRAZY VĚTRU */
+
+.storm-gust {
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(235,245,255,.85),
+        transparent
+    );
+
+    animation-duration: 4s;
+
+}
+
+body[data-weather="blizzard"] #weatherLayer {
+
+    opacity: .85 !important;
+
+}

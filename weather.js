@@ -1,5 +1,5 @@
 // ==================================================
-// NAPOLEON 1812 – ANIMOVANÉ POČASÍ
+// NAPOLEON 1812 – INTENZIVNÍ ANIMOVANÉ POČASÍ
 // ==================================================
 
 (() => {
@@ -10,55 +10,88 @@
         Math.random() * (max - min) + min;
 
 
-    // ==============================================
-    // SNĚŽENÍ
-    // ==============================================
+    // ==================================================
+    // VÍTR A NÁRAZY VĚTRU
+    // ==================================================
 
-    function createSnow(layer, count, strong = false) {
+    function createWind(layer, count, strong = false) {
 
         for (let i = 0; i < count; i++) {
 
-            const flake = document.createElement("div");
+            const wind = document.createElement("div");
 
-            flake.className = "snowflake";
+            wind.className = "wind-streak";
 
-            const size = random(1, strong ? 7 : 5);
+            wind.style.top = random(0, 100) + "%";
 
-            const duration = strong
-                ? random(1.5, 4)
-                : random(5, 12);
+            wind.style.width =
+                random(80, strong ? 450 : 220) + "px";
 
-            flake.style.left = random(-30, 100) + "%";
+            wind.style.opacity =
+                random(0.1, strong ? 0.65 : 0.3);
 
-            flake.style.width = size + "px";
-
-            flake.style.height = size + "px";
-
-            flake.style.opacity = random(0.2, 0.9);
-
-            flake.style.animationDuration = duration + "s";
-
-            flake.style.animationDelay =
-                -random(0, duration) + "s";
-
-            flake.style.setProperty(
-                "--drift",
+            wind.style.animationDuration =
                 random(
-                    strong ? 180 : 20,
-                    strong ? 650 : 100
-                ) + "px"
-            );
+                    strong ? 0.7 : 2,
+                    strong ? 2 : 5
+                ) + "s";
 
-            layer.appendChild(flake);
+            wind.style.animationDelay =
+                -random(0, 5) + "s";
+
+            layer.appendChild(wind);
 
         }
 
     }
 
 
-    // ==============================================
+    // ==================================================
+    // SNĚŽENÍ A SNĚHOVÁ BOUŘE
+    // ==================================================
+
+    function createSnow(layer, count, strong = false) {
+
+        for (let i = 0; i < count; i++) {
+
+            const snow = document.createElement("div");
+
+            snow.className = strong
+                ? "intense-snow storm-snow"
+                : "intense-snow";
+
+            const size = random(1, strong ? 7 : 5);
+
+            snow.style.width = size + "px";
+
+            snow.style.height =
+                (strong ? size * 0.65 : size) + "px";
+
+            snow.style.left = random(-90, 110) + "%";
+
+            snow.style.top = random(-40, 100) + "%";
+
+            snow.style.opacity = random(0.3, 0.95);
+
+            snow.style.animationDuration =
+                random(
+                    strong ? 0.8 : 4,
+                    strong ? 2.8 : 9
+                ) + "s";
+
+            snow.style.animationDelay =
+                -random(0, 10) + "s";
+
+            layer.appendChild(snow);
+
+        }
+
+    }
+
+
+    // ==================================================
     // PRACH A POPEL
-    // ==============================================
+    // ==================================================
 
     function createDust(layer, count, ash = false) {
 
@@ -66,31 +99,27 @@
 
             const dust = document.createElement("div");
 
-            dust.className = "dust-particle";
+            dust.className = "intense-dust";
 
-            const size = random(2, 6);
-
-            dust.style.left = random(-20, 20) + "%";
-
-            dust.style.top = random(5, 100) + "%";
+            const size = random(2, 8);
 
             dust.style.width = size + "px";
 
             dust.style.height = size + "px";
 
-            dust.style.opacity = random(0.1, 0.5);
+            dust.style.top = random(0, 100) + "%";
+
+            dust.style.opacity = random(0.2, 0.75);
+
+            dust.style.background = ash
+                ? "#d1c7b9"
+                : "#c2a16f";
 
             dust.style.animationDuration =
-                random(4, 12) + "s";
+                random(1.5, 5) + "s";
 
             dust.style.animationDelay =
-                -random(0, 12) + "s";
-
-            if (ash) {
-
-                dust.style.background = "#b5b2ab";
-
-            }
+                -random(0, 6) + "s";
 
             layer.appendChild(dust);
 
@@ -99,9 +128,9 @@
     }
 
 
-    // ==============================================
+    // ==================================================
     // KOUŘ
-    // ==============================================
+    // ==================================================
 
     function createSmoke(layer, count) {
 
@@ -109,21 +138,23 @@
 
             const smoke = document.createElement("div");
 
-            smoke.className = "smoke-cloud";
+            smoke.className = "intense-smoke";
 
-            smoke.style.left = random(0, 90) + "%";
+            smoke.style.left = random(-10, 90) + "%";
 
-            smoke.style.bottom = random(-15, 25) + "%";
+            smoke.style.bottom = random(-20, 25) + "%";
 
-            smoke.style.width = random(120, 280) + "px";
+            const size = random(140, 320);
 
-            smoke.style.height = random(120, 280) + "px";
+            smoke.style.width = size + "px";
+
+            smoke.style.height = size + "px";
 
             smoke.style.animationDuration =
-                random(8, 18) + "s";
+                random(6, 14) + "s";
 
             smoke.style.animationDelay =
-                -random(0, 18) + "s";
+                -random(0, 14) + "s";
 
             layer.appendChild(smoke);
 
@@ -132,87 +163,90 @@
     }
 
 
-    // ==============================================
-    // MLHA A OPAR
-    // ==============================================
+    // ==================================================
+    // POHYBUJÍCÍ SE MLHA
+    // ==================================================
 
-    function createFog(layer, opacity, color) {
+    function createFog(layer, color, opacity) {
 
         const fog = document.createElement("div");
 
-        fog.className = "fog-layer";
+        fog.className = "intense-fog";
 
-        fog.style.opacity = opacity;
+        fog.style.setProperty("--fog-color", color);
 
-        fog.style.background = `
-
-            radial-gradient(
-                ellipse at center,
-                ${color},
-                transparent 80%
-            )
-
-        `;
+        fog.style.setProperty("--fog-opacity", opacity);
 
         layer.appendChild(fog);
 
     }
 
 
-    // ==============================================
-    // NASTAVENÍ POČASÍ PODLE KAPITOLY
-    // ==============================================
+    // ==================================================
+    // NÁRAZOVÁ VICHŘICE
+    // ==================================================
+
+    function createGust(layer) {
+
+        const gust = document.createElement("div");
+
+        gust.className = "storm-gust";
+
+        layer.appendChild(gust);
+
+    }
+
+
+    // ==================================================
+    // AUTOMATICKÉ NASTAVENÍ POČASÍ
+    // ==================================================
 
     window.setCampaignWeather = function (weather) {
 
-        const sceneLayer =
+        const scene =
             document.getElementById("sceneWeather");
 
-        const fullLayer =
+        const full =
             document.getElementById("weatherLayer");
 
-        if (!sceneLayer || !fullLayer) return;
+        if (!scene || !full) return;
 
         if (
             currentWeather === weather &&
-            sceneLayer.childElementCount > 0
+            scene.childElementCount > 0
         ) return;
 
         currentWeather = weather;
 
-        sceneLayer.innerHTML = "";
+        scene.innerHTML = "";
 
-        fullLayer.innerHTML = "";
+        full.innerHTML = "";
 
         document.body.dataset.weather = weather;
 
+
         switch (weather) {
 
-
-            // LÉTO
+            // LETNÍ POČASÍ
 
             case "summer":
 
-                createFog(
-                    sceneLayer,
-                    0.25,
-                    "#e7d4a0"
-                );
+                createWind(scene, 5);
+
+                createFog(scene, "#e5d5a5", 0.08);
 
                 break;
 
 
-            // PRACH A VÍTR
+            // PRACHOVÁ BOUŘE
 
             case "dust":
 
-                createDust(sceneLayer, 35);
+                createDust(scene, 65);
 
-                createFog(
-                    sceneLayer,
-                    0.45,
-                    "#b8a382"
-                );
+                createWind(scene, 14);
+
+                createFog(scene, "#b49a70", 0.30);
 
                 break;
 
@@ -221,15 +255,13 @@
 
             case "smoke":
 
-                createSmoke(sceneLayer, 7);
+                createSmoke(scene, 9);
 
-                createDust(sceneLayer, 25, true);
+                createDust(scene, 45, true);
 
-                createFog(
-                    sceneLayer,
-                    0.35,
-                    "#77736d"
-                );
+                createWind(scene, 12);
+
+                createFog(scene, "#4e4943", 0.20);
 
                 break;
 
@@ -238,11 +270,9 @@
 
             case "cold":
 
-                createFog(
-                    sceneLayer,
-                    0.5,
-                    "#b4c3ce"
-                );
+                createWind(scene, 16);
+
+                createFog(scene, "#b8cbd8", 0.20);
 
                 break;
 
@@ -251,32 +281,32 @@
 
             case "snow":
 
-                createSnow(sceneLayer, 55);
+                createSnow(scene, 85);
 
-                createSnow(fullLayer, 20);
+                createSnow(full, 30);
 
-                createFog(
-                    sceneLayer,
-                    0.35,
-                    "#cbd8e0"
-                );
+                createWind(scene, 16);
+
+                createFog(scene, "#d5e4ef", 0.25);
 
                 break;
 
 
-            // CHUMELENICE
+            // SNĚHOVÁ BOUŘE A VICHŘICE
 
             case "blizzard":
 
-                createSnow(sceneLayer, 100, true);
+                createSnow(scene, 150, true);
 
-                createSnow(fullLayer, 45, true);
+                createSnow(full, 65, true);
 
-                createFog(
-                    sceneLayer,
-                    0.8,
-                    "#e3eaf0"
-                );
+                createWind(scene, 26, true);
+
+                createWind(full, 12, true);
+
+                createFog(scene, "#edf5ff", 0.45);
+
+                createGust(scene);
 
                 break;
 
