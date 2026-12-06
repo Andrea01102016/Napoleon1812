@@ -3049,3 +3049,309 @@ body[data-weather="blizzard"] #weatherLayer {
     opacity: .85 !important;
 
 }
+/* ==================================================
+   KOMPAKTNÍ ZOBRAZENÍ PRO TABLETY
+================================================== */
+
+@media (max-width: 1400px) and (pointer: coarse),
+       (max-width: 1050px) {
+
+    body {
+        font-size: 13px;
+    }
+
+    /* CELÁ HERNÍ OBRAZOVKA */
+
+    #supplyScreen,
+    #campaignScreen,
+    #resultScreen {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+        padding: 12px;
+    }
+
+    /* HLAVIČKA */
+
+    .game-header {
+        padding: 10px 15px;
+        margin-bottom: 8px;
+    }
+
+    .game-header h2 {
+        font-size: 23px;
+    }
+
+    .small-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    /* STAV JEDNOTKY */
+
+    .army-statistics {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 5px;
+        margin-bottom: 10px;
+    }
+
+    .stat-box {
+        padding: 8px 5px;
+    }
+
+    .stat-box span {
+        font-size: 11px;
+        margin-bottom: 5px;
+    }
+
+    .stat-box strong {
+        font-size: 20px;
+    }
+
+    /* HISTORICKÉ ILUSTRACE */
+
+    .campaign-scene {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-height: 280px;
+        background-size: contain;
+        margin-bottom: 10px;
+    }
+
+    .scene-information {
+        bottom: 10px;
+        left: 12px;
+    }
+
+    #sceneTemperature {
+        font-size: 18px;
+    }
+
+    #sceneWeatherText {
+        font-size: 14px;
+    }
+
+    /* GEOGRAFICKÁ MAPA */
+
+    #campaignMap,
+    #finalMap {
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .map-panel {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    .map-panel h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .historical-map-label {
+        font-size: 10px;
+    }
+
+    .historical-map-legend {
+        font-size: 10px;
+        padding: 6px;
+    }
+
+    /* PŘÍBĚH */
+
+    .decision-panel {
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+
+    #eventTitle {
+        font-size: 24px;
+        margin: 8px 0 12px;
+    }
+
+    #eventDescription {
+        font-size: 16px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    /* MOŽNOSTI ROZHODNUTÍ */
+
+    .decision-options {
+        gap: 7px;
+    }
+
+    .decision-button {
+        font-size: 15px;
+        padding: 12px;
+        min-height: 48px;
+        line-height: 1.4;
+    }
+
+    .decision-result {
+        padding: 12px;
+        margin: 12px 0;
+        font-size: 15px;
+    }
+
+    /* TLAČÍTKA */
+
+    .primary-button {
+        min-height: 44px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    /* INVENTÁŘ */
+
+    .inventory-panel {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    #armyInventory {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 5px;
+    }
+
+    .inventory-item {
+        padding: 6px 3px;
+    }
+
+    .inventory-item-icon {
+        font-size: 24px;
+    }
+
+    .inventory-item-name {
+        font-size: 10px;
+    }
+
+    .inventory-item-count {
+        font-size: 16px;
+    }
+
+    /* ZÁSOBOVACÍ SKLAD */
+
+    .supply-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .supply-card {
+        padding: 10px 6px;
+    }
+
+    .supply-icon {
+        height: 55px;
+        font-size: 38px;
+        margin-bottom: 5px;
+    }
+
+    .supply-card h3 {
+        font-size: 16px;
+    }
+
+    .supply-price {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .quantity-controls {
+        gap: 10px;
+    }
+
+    .quantity-controls button {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .quantity-value {
+        font-size: 18px;
+    }
+
+    .supply-timer {
+        font-size: 32px;
+    }
+
+    /* ÚVODNÍ OBRAZOVKA */
+
+    .welcome-panel {
+        max-width: 440px;
+        padding: 20px 25px;
+    }
+
+    .welcome-panel h1 {
+        font-size: 48px;
+    }
+
+    .main-year {
+        font-size: 65px;
+    }
+
+    .welcome-panel h2 {
+        font-size: 21px;
+    }
+
+    .welcome-description {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .imperial-symbol {
+        font-size: 38px;
+    }
+
+    /* ÚVODNÍ ROZKAZ */
+
+    .story-panel {
+        padding: 18px;
+    }
+
+    .imperial-letter {
+        padding: 15px 20px;
+    }
+
+    .imperial-letter p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    /* DENÍK A VYHODNOCENÍ */
+
+    .journal-panel {
+        padding: 12px;
+    }
+
+    #finalAnalysis,
+    #historicalExplanation,
+    #finalJournal {
+        padding: 15px;
+        margin-top: 15px;
+        font-size: 15px;
+    }
+
+}
+
+/* MENŠÍ TABLETY A MOBILNÍ TELEFONY */
+
+@media (max-width: 650px) {
+
+    .army-statistics {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #armyInventory {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .supply-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .campaign-scene {
+        max-height: 220px;
+    }
+
+}
