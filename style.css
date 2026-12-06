@@ -3809,3 +3809,38 @@ body[data-weather="blizzard"] #weatherLayer {
     }
 
 }
+/* VYNUCENÍ OBRÁZKU A MAPY VEDLE SEBE */
+
+.campaign-visuals {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    align-items: stretch !important;
+}
+
+.campaign-visuals .campaign-scene {
+    width: 100% !important;
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    margin: 0 !important;
+}
+
+.campaign-visuals .map-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 220px !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    box-sizing: border-box !important;
+}
+
+.campaign-visuals #campaignMap {
+    height: 190px !important;
+    min-height: 190px !important;
+    width: 100% !important;
+}
