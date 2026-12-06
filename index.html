@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Napoleon 1812 – Výprava do neznáma</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- MAPOVÁ KNIHOVNA LEAFLET -->
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="map.js" defer></script>
+<script src="weather.js" defer></script>
+
+</head>
+
+<body data-weather="summer">
+
+    <!-- ANIMACE POČASÍ -->
+
+    <div id="weatherLayer" aria-hidden="true"></div>
+
+
+    <!-- ÚVODNÍ OBRAZOVKA -->
+
+    <section id="welcomeScreen" class="screen active">
+
+        <div class="welcome-background"></div>
+
+        <div class="welcome-panel">
+
+            <div class="imperial-symbol">⚜</div>
+
+            <div class="subtitle">
+                HISTORICKÁ STRATEGICKÁ SIMULACE
+            </div>
+
+            <h1>NAPOLEON</h1>
+
+            <div class="main-year">1812</div>
+
+            <h2>Výprava do neznáma</h2>
+
+            <div class="ornament">
+                ━━━━━ ◆ ━━━━━
+            </div>
+
+            <p class="welcome-description">
+
+                Evropa je pod vlivem francouzského císaře.
+                Napoleon shromažďuje svou armádu
+                a připravuje další velkou výpravu.
+
+                Je čas vydat se na cestu.
+
+            </p>
+
+            <form id="loginForm">
+
+                <label for="commanderName">
+                    Jméno velitele
+                </label>
+
+                <input
+                    type="text"
+                    id="commanderName"
+                    placeholder="Zadej své jméno"
+                    maxlength="40"
+                    required
+                    autocomplete="off"
+                >
+
+                <button type="submit"
+                        class="primary-button">
+
+                    VSTOUPIT DO SLUŽEB CÍSAŘE
+
+                </button>
+
+            </form>
+
+            <button id="teacherButton"
+                    class="teacher-button">
+
+                🔒 Učitelský režim
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ÚVODNÍ PŘÍBĚH -->
+
+    <section id="introScreen" class="screen">
+
+        <div class="story-panel">
+
+            <div class="chapter-date">
+                ČERVEN 1812
+            </div>
+
+            <h2>Rozkaz od císaře</h2>
+
+            <div class="imperial-letter">
+
+                <div class="imperial-symbol">⚜</div>
+
+                <p>
+                    Veliteli <strong id="introCommander"></strong>,
+                </p>
+
+                <p>
+                    byl jsi pověřen vedením vlastní jednotky
+                    o 1 000 mužích.
+                </p>
+
+                <p>
+                    Císař Napoleon shromáždil mohutnou armádu
+                    a připravuje se na výpravu do Ruska.
+                </p>
+
+                <p>
+                    Tvým prvním úkolem je zajistit potřebné
+                    vybavení a zásoby pro svou jednotku.
+                </p>
+
+                <p>
+                    K dispozici máš omezené finanční prostředky
+                    a omezenou kapacitu zásobovacích vozů.
+                </p>
+
+                <p>
+                    Rozhoduj se uvážlivě.
+                    Osud tvých mužů závisí také na tobě.
+                </p>
+
+                <div class="letter-signature">
+
+                    Ve službách císaře
+
+                </div>
+
+            </div>
+
+            <div class="notice">
+
+                Na výběr zásob budeš mít
+                <strong>2 minuty a 30 sekund.</strong>
+
+                Čas začne běžet až po otevření skladu.
+
+            </div>
+
+            <button id="openSupplyButton"
+                    class="primary-button">
+
+                PŘIPRAVIT JEDNOTKU →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ZÁSOBOVACÍ SKLAD -->
+
+    <section id="supplyScreen" class="screen">
+
+        <header class="game-header">
+
+            <div>
+
+                <div class="small-label">
+                    ČERVEN 1812
+                </div>
+
+                <h2>Zásobovací sklad</h2>
+
+            </div>
+
+            <div id="supplyTimer"
+                 class="supply-timer">
+
+                02:30
+
+            </div>
+
+        </header>
+
+        <div class="timer-track">
+
+            <div id="timerProgress"></div>
+
+        </div>
+
+        <div class="supply-statistics">
+
+            <div class="stat-box">
+
+                <span>Rozpočet</span>
+
+                <strong id="remainingMoney">
+                    1000
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>Kapacita vozů</span>
+
+                <strong id="wagonCapacity">
+                    0 / 30
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div id="supplyItems"
+             class="supply-grid">
+
+        </div>
+
+        <button id="startCampaignButton"
+                class="primary-button">
+
+            DOKONČIT PŘÍPRAVY A VYRAZIT →
+
+        </button>
+
+    </section>
+
+
+    <!-- HLAVNÍ HERNÍ OBRAZOVKA -->
+
+    <section id="campaignScreen" class="screen">
+
+        <header class="game-header">
+
+            <div>
+
+                <div id="campaignDate"
+                     class="small-label">
+
+                    ČERVEN 1812
+
+                </div>
+
+                <h2 id="campaignLocation">
+
+                    Němen
+
+                </h2>
+
+            </div>
+
+            <div id="chapterProgress"></div>
+
+        </header>
+
+
+        <!-- STAV JEDNOTKY -->
+
+        <div class="army-statistics">
+
+            <div class="stat-box">
+
+                <span>👥 Vojáci</span>
+
+                <strong id="soldierCount">
+                    1000
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>🐎 Koně</span>
+
+                <strong id="horseCount">
+                    100
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>🥖 Potraviny</span>
+
+                <strong id="foodLevel">
+                    100 %
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>💧 Voda</span>
+
+                <strong id="waterLevel">
+                    100 %
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>❤️ Zdraví</span>
+
+                <strong id="healthLevel">
+                    100 %
+                </strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>⚜ Morálka</span>
+
+                <strong id="moraleLevel">
+                    100 %
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- HISTORICKÁ SCÉNA -->
+
+        <div id="campaignScene"
+             class="campaign-scene">
+
+            <div id="sceneWeather"
+                 aria-hidden="true">
+
+            </div>
+
+            <div class="scene-information">
+
+                <span id="sceneTemperature"></span>
+
+                <span id="sceneWeatherText"></span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAPA -->
+
+        <div class="map-panel">
+
+            <h3>Mapa výpravy</h3>
+
+            <div id="campaignMap"></div>
+
+        </div>
+
+
+        <!-- PŘÍBĚH A ROZHODOVÁNÍ -->
+
+        <div class="decision-panel">
+
+            <div id="eventNumber"
+                 class="small-label">
+
+            </div>
+
+            <h2 id="eventTitle"></h2>
+
+            <p id="eventDescription"></p>
+
+            <div id="decisionOptions"
+                 class="decision-options">
+
+            </div>
+
+            <div id="decisionResult"
+                 class="decision-result"
+                 hidden>
+
+            </div>
+
+            <button id="nextEventButton"
+                    class="primary-button"
+                    hidden>
+
+                POKRAČOVAT →
+
+            </button>
+
+        </div>
+
+
+        <!-- INVENTÁŘ -->
+
+        <div class="inventory-panel">
+
+            <h3>Zásoby a vybavení</h3>
+
+            <div id="armyInventory"></div>
+
+        </div>
+
+
+        <!-- DENÍK VELITELE -->
+
+        <details class="journal-panel">
+
+            <summary>
+                📖 Deník velitele
+            </summary>
+
+            <div id="commanderJournal"></div>
+
+        </details>
+
+    </section>
+
+
+    <!-- ZÁVĚREČNÉ VYHODNOCENÍ -->
+
+    <section id="resultScreen" class="screen">
+
+        <div class="result-panel">
+
+            <div class="imperial-symbol">⚜</div>
+
+            <div class="chapter-date">
+                PROSINEC 1812
+            </div>
+
+            <h1>Konec výpravy</h1>
+
+            <p id="resultCommander"></p>
+
+            <div id="finalStatistics"></div>
+
+            <div id="finalArmyGraphic"></div>
+
+            <div id="finalMap"></div>
+
+            <div id="finalAnalysis"></div>
+
+            <div id="historicalExplanation"></div>
+            <button id="restartGameButton"
+        class="primary-button"
+        style="margin-top:30px;">
+
+    ↻ ZKUSIT ZNOVU
+
+</button>
+
+            <div id="finalJournal"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIALOGOVÉ OKNO -->
+
+    <dialog id="messageDialog">
+
+        <h2 id="messageTitle"></h2>
+
+        <p id="messageText"></p>
+
+        <button id="closeMessageButton"
+                class="primary-button">
+
+            POKRAČOVAT
+
+        </button>
+
+    </dialog>
+
+
+    <!-- ZVUKOVÉ EFEKTY -->
+
+    <audio id="drumSound" preload="none"></audio>
+
+    <audio id="weatherSound" preload="none" loop></audio>
+
+
+    <!-- HERNÍ JAVASCRIPT -->
+
+    <script type="module" src="game.js"></script>
+
+</body>
+
+</html>

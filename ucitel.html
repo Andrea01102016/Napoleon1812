@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Napoleon 1812 – Učitelský režim</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+            background: #1c2938;
+        }
+
+        #teacherLogin {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .teacher-login-panel {
+            width: min(450px, 100%);
+            padding: 40px;
+            text-align: center;
+            background: #111b26;
+            color: #faf4e5;
+            border: 1px solid #c4a36a;
+            border-radius: 8px;
+            box-shadow: 0 15px 50px #00000055;
+        }
+
+        .teacher-login-panel h1 {
+            color: #c4a36a;
+            font-size: 38px;
+            font-weight: normal;
+        }
+
+        #teacherPassword {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #c4a36a;
+            background: #faf4e5;
+            border-radius: 5px;
+        }
+
+        #loginError {
+            color: #ff9999;
+            margin-top: 15px;
+        }
+
+        #teacherDashboard {
+            width: min(1300px, calc(100% - 30px));
+            margin: 25px auto;
+            padding: 25px;
+            background: #eee5d0;
+            border: 1px solid #c4a36a;
+            border-radius: 10px;
+        }
+
+        .teacher-statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .teacher-statistics .stat-box strong {
+            font-size: 40px;
+        }
+
+        .teacher-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .teacher-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #faf4e5;
+        }
+
+        .teacher-table th {
+            padding: 18px;
+            background: #1c2938;
+            color: #e4c990;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .teacher-table td {
+            padding: 20px 18px;
+            border-bottom: 1px solid #d3c3a3;
+            font-size: 18px;
+        }
+
+        .teacher-table tr:nth-child(even) {
+            background: #eee5d0;
+        }
+
+        .teacher-table tr:hover {
+            background: #e4d7b9;
+        }
+
+        .soldier-bar {
+            height: 12px;
+            margin-top: 8px;
+            background: #d3c3a3;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .soldier-bar-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width .5s ease;
+        }
+
+        .status-finished {
+            color: #496b4f;
+            font-weight: bold;
+        }
+
+        .status-playing {
+            color: #756037;
+        }
+
+        .teacher-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .teacher-toolbar button {
+            padding: 10px 20px;
+            border: 1px solid #92733f;
+            border-radius: 5px;
+            background: #1c2938;
+            color: #faf4e5;
+        }
+
+        #connectionStatus {
+            color: #496b4f;
+            font-size: 14px;
+        }
+
+        #connectionStatus.error {
+            color: #943d36;
+        }
+
+        @media (max-width: 650px) {
+
+            #teacherDashboard {
+                padding: 12px;
+            }
+
+            .teacher-statistics {
+                gap: 6px;
+            }
+
+            .teacher-statistics .stat-box strong {
+                font-size: 30px;
+            }
+
+            .teacher-table td,
+            .teacher-table th {
+                padding: 12px 8px;
+                font-size: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PŘIHLÁŠENÍ UČITELE -->
+
+    <section id="teacherLogin">
+
+        <div class="teacher-login-panel">
+
+            <div class="imperial-symbol">⚜</div>
+
+            <h1>NAPOLEON 1812</h1>
+
+            <h2>Učitelský režim</h2>
+
+            <div class="ornament">
+                ━━━━━ ◆ ━━━━━
+            </div>
+
+            <p>Zadejte přístupové heslo.</p>
+
+            <form id="teacherLoginForm">
+
+                <input
+                    type="password"
+                    id="teacherPassword"
+                    placeholder="Heslo učitele"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="teacherLoginButton"
+                    class="primary-button">
+
+                    PŘIHLÁSIT SE
+
+                </button>
+
+            </form>
+
+            <p id="loginError" hidden></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PŘEHLED HRÁČŮ -->
+
+    <section id="teacherDashboard" hidden>
+
+        <header class="game-header">
+
+            <div>
+
+                <div class="small-label">
+                    UČITELSKÝ REŽIM
+                </div>
+
+                <h2>⚜ Napoleon 1812</h2>
+
+                <span>Přehled velitelů</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- SOUHRNNÉ STATISTIKY -->
+
+        <div class="teacher-statistics">
+
+            <div class="stat-box">
+
+                <span>Celkem žáků</span>
+
+                <strong id="totalPlayers">0</strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>Hrají</span>
+
+                <strong id="playingPlayers">0</strong>
+
+            </div>
+
+            <div class="stat-box">
+
+                <span>Dokončili</span>
+
+                <strong id="finishedPlayers">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- OVLÁDACÍ PANEL -->
+
+        <div class="teacher-toolbar">
+
+            <span id="connectionStatus">
+
+                Připojování k databázi...
+
+            </span>
+<button id="clearPlayersButton"
+        style="background:#943d36;">
+
+    Vymazat všechny výsledky
+
+</button>
+            <button id="logoutButton">
+
+                Odhlásit se
+
+            </button>
+
+        </div>
+
+
+        <!-- TABULKA HRÁČŮ -->
+
+        <div class="teacher-table-wrapper">
+
+            <table class="teacher-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Velitel</th>
+
+                        <th>Aktuální poloha</th>
+
+                        <th>Zbývající vojáci</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="playersTableBody">
+
+                    <tr>
+
+                        <td colspan="3">
+
+                            Čekání na hráče...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <script type="module" src="teacher.js"></script>
+
+</body>
+
+</html>
