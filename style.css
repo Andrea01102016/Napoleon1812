@@ -3759,3 +3759,53 @@ body[data-weather="blizzard"] #weatherLayer {
     }
 
 }
+/* ==================================================
+   OBRÁZEK A MAPA VEDLE SEBE – TABLETY
+================================================== */
+
+@media (orientation: landscape) and (max-width: 1400px) {
+
+    .campaign-visuals {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+        align-items: stretch;
+        margin-bottom: 10px;
+    }
+
+    .campaign-visuals .campaign-scene {
+        width: 100%;
+        height: 210px !important;
+        min-height: 210px !important;
+        max-height: 210px !important;
+        aspect-ratio: auto;
+        background-size: contain !important;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .campaign-visuals .map-panel {
+        min-width: 0;
+        height: 210px;
+        padding: 5px;
+        margin: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .campaign-visuals .map-panel h3 {
+        font-size: 12px;
+        margin: 0 0 4px;
+    }
+
+    .campaign-visuals #campaignMap {
+        width: 100%;
+        height: auto !important;
+        min-height: 0 !important;
+        flex: 1;
+    }
+
+}
